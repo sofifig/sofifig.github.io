@@ -416,17 +416,19 @@ html[data-lang="en"] .ph::after { content: attr(data-ph-en); }
   padding-top: 0.2rem;
 }
 
-/* del porte de una letra: el dibujo acompaña al texto, no lo encabeza */
+/* el cuadrado se mantiene; el dibujo va dentro, en el color del papel.
+   El proyecto que todavía no tiene dibujo queda con el cuadrado solo. */
 .meta-icon {
-  width: clamp(18px, 1.6vw, 21px);
-  height: clamp(18px, 1.6vw, 21px);
-  margin-bottom: 0.6rem;
-  display: block;
-  color: var(--ink);
+  width: 38px;
+  height: 38px;
+  background: var(--ink);
+  color: var(--paper);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-/* el proyecto que todavía no tiene dibujo se queda con el cuadrado */
-.meta-icon:empty { background: var(--ink); }
-.meta-icon svg { width: 100%; height: 100%; display: block; }
+.meta-icon svg { width: 24px; height: 24px; display: block; }
 
 .meta-title {
   font-size: clamp(0.95rem, 1.4vw, 1.05rem);
