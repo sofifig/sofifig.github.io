@@ -11,3 +11,6 @@ img/**/*.pdf
 img/titulo/plan/
 img/titulo/originales/
 desktop.ini
+
+# el zip con el formato nuevo, ya aplicado: no se publica
+img/newformat/
