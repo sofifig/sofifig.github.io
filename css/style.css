@@ -311,9 +311,9 @@ html[data-lang="en"] .ph::after { content: attr(data-ph-en); }
 .about-text .bio + .bio { margin-top: 0.9rem; }
 
 /* herramientas e idiomas viven bajo la biografía, para emparejar columnas */
-.cv-block-left { margin-top: 1.5rem; }
+.cv-block-left { margin-top: 1.2rem; }
 .cv-block-left .cv-tools { max-width: 42ch; }
-#quien-soy .cv-more { margin-top: 1.25rem; }
+#quien-soy .cv-more { margin-top: 1rem; }
 
 .timeline { list-style: none; margin-top: 2.2rem; border-top: 1px solid var(--line); }
 .timeline li {
@@ -344,6 +344,8 @@ html[data-lang="en"] .ph::after { content: attr(data-ph-en); }
 .cv-h-second { margin-top: 2.2rem; }
 
 .cv-list { list-style: none; display: flex; flex-direction: column; gap: 1.4rem; }
+/* la experiencia son entradas de dos líneas: respiran con menos aire */
+.cv-list.is-tight { gap: 0.9rem; }
 
 .cv-list li {
   display: grid;
@@ -579,11 +581,16 @@ html[data-lang="en"] .ph::after { content: attr(data-ph-en); }
 .project.is-open .strip {
   overflow-x: auto;
   cursor: grab;
+  /* arrastrar no debe ir seleccionando los pies de foto por el camino */
+  user-select: none;
+  -webkit-user-select: none;
   padding-left: max(var(--pad), calc((100vw - var(--maxw)) / 2));
   padding-right: max(var(--pad), calc((100vw - var(--maxw)) / 2));
 }
 .strip.is-dragging { cursor: grabbing; }
-.strip.is-dragging * { pointer-events: none; }
+/* sin esto el navegador arranca su propio arrastre de imagen y la tira
+   se queda pegada a mitad de camino */
+.strip img { -webkit-user-drag: none; }
 
 .strip::-webkit-scrollbar { height: 5px; }
 .strip::-webkit-scrollbar-track { background: transparent; }

@@ -153,48 +153,117 @@
     mostrar(0);
   });
 
-  /* ---- tiras horizontales: arrastrar con el mouse ---- */
+  /* ---- tiras horizontales: arrastrar, soltar e ir con la rueda ---- */
   document.querySelectorAll(".strip").forEach(function (strip) {
-    var down = false, startX = 0, startScroll = 0, moved = 0;
+    var proyecto = strip.closest(".project");
+    var activo = false, xInicio = 0, scrollInicio = 0, movido = 0;
+    var ultimoX = 0, ultimoT = 0, velocidad = 0, inercia = null;
+
+    /* las imágenes no deben arrastrarse solas: es lo que dejaba la tira
+       pegada a mitad de gesto */
+    strip.querySelectorAll("img").forEach(function (img) { img.draggable = false; });
+    strip.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    function abierta() { return proyecto.classList.contains("is-open"); }
+    function tope() { return strip.scrollWidth - strip.clientWidth; }
+    function frenar() {
+      if (inercia) { cancelAnimationFrame(inercia); inercia = null; }
+    }
 
     strip.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "touch") return;
-      down = true;
-      moved = 0;
-      startX = e.clientX;
-      startScroll = strip.scrollLeft;
+      if (e.pointerType === "touch" || e.button !== 0 || !abierta()) return;
+      frenar();
+      activo = true;
+      movido = 0;
+      velocidad = 0;
+      xInicio = ultimoX = e.clientX;
+      ultimoT = e.timeStamp;
+      scrollInicio = strip.scrollLeft;
     });
 
     strip.addEventListener("pointermove", function (e) {
-      if (!down) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) {
-        moved = Math.abs(dx);
-        strip.classList.add("is-dragging");
-        strip.setPointerCapture(e.pointerId);
+      if (!activo) return;
+      var dx = e.clientX - xInicio;
+      if (Math.abs(dx) > 3) {
+        if (!movido) {
+          strip.classList.add("is-dragging");
+          /* el puntero se toma recién aquí, cuando ya se sabe que esto es un
+             arrastre y no un clic: tomarlo antes hace que el navegador mande
+             también el clic a la tira y los conjuntos dejan de hojearse */
+          try { strip.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        movido = Math.abs(dx);
       }
-      strip.scrollLeft = startScroll - dx;
+      var dt = e.timeStamp - ultimoT;
+      if (dt > 0) {
+        /* px por milisegundo, suavizado para que un tirón al final no
+           mande la tira al otro extremo */
+        velocidad = velocidad * 0.7 + ((e.clientX - ultimoX) / dt) * 0.3;
+        ultimoX = e.clientX;
+        ultimoT = e.timeStamp;
+      }
+      strip.scrollLeft = scrollInicio - dx;
     });
 
-    function release(e) {
-      if (!down) return;
-      down = false;
+    function soltar(e) {
+      if (!activo) return;
+      activo = false;
       strip.classList.remove("is-dragging");
-      if (e.pointerId !== undefined && strip.hasPointerCapture(e.pointerId)) {
+      if (e && e.pointerId !== undefined && strip.hasPointerCapture(e.pointerId)) {
         strip.releasePointerCapture(e.pointerId);
       }
+      /* el aviso de "venía arrastrando" dura sólo hasta el clic que sigue.
+         Si ese clic nunca llega, igual se borra: si no, la tira se queda
+         comiéndose todos los clics siguientes */
+      setTimeout(function () { movido = 0; }, 0);
+
+      if (quieto || Math.abs(velocidad) < 0.08) return;
+
+      /* al soltar la tira sigue sola un momento y se va frenando. El tope
+         y el roce están puestos para que un tirón fuerte corra como medio
+         ancho de pantalla, no media tira */
+      var v = Math.max(-2.5, Math.min(2.5, velocidad)) * 16;
+      var paso = function () {
+        strip.scrollLeft -= v;
+        v *= 0.92;
+        var x = strip.scrollLeft;
+        if (Math.abs(v) > 0.4 && x > 0 && x < tope() - 1) {
+          inercia = requestAnimationFrame(paso);
+        } else {
+          inercia = null;
+        }
+      };
+      inercia = requestAnimationFrame(paso);
     }
 
-    strip.addEventListener("pointerup", release);
-    strip.addEventListener("pointercancel", release);
-    strip.addEventListener("pointerleave", release);
+    strip.addEventListener("pointerup", soltar);
+    strip.addEventListener("pointercancel", soltar);
+    /* si el navegador suelta el puntero por su cuenta, o el dedo se levanta
+       fuera de la tira, el arrastre tiene que terminar igual */
+    strip.addEventListener("lostpointercapture", soltar);
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("blur", function () { soltar(null); });
+
+    /* Sólo el gesto horizontal del trackpad corre la tira. La rueda vertical
+       se deja pasar siempre, para poder seguir bajando por la página aunque
+       el cursor esté encima de una tira larga. Para el mouse quedan el
+       arrastre y shift+rueda, que el navegador ya manda de lado. */
+    strip.addEventListener("wheel", function (e) {
+      if (!abierta()) return;
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      var x = strip.scrollLeft;
+      if ((e.deltaX < 0 && x <= 0) || (e.deltaX > 0 && x >= tope() - 1)) return;
+      frenar();
+      strip.scrollLeft = x + e.deltaX;
+      e.preventDefault();
+    }, { passive: false });
 
     /* si venia de arrastrar, el clic no debe activar nada de adentro */
     strip.addEventListener("click", function (e) {
-      if (moved > 4) {
+      if (movido > 3) {
         e.preventDefault();
         e.stopPropagation();
-        moved = 0;
+        movido = 0;
       }
     }, true);
   });
