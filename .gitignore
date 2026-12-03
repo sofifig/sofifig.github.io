@@ -18,3 +18,9 @@ update/
 # bocetos de prueba: no se publican
 boceto-*.html
 img/boceto/
+
+# notas internas de trabajo: se quedan solo en el computador
+MATERIAL.md
+README.md
+img/LEEME.md
+img/*/ORDEN.txt
