@@ -827,9 +827,10 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     <!-- habilidades. data-usos = puntos donde se usó cada una (rewoven titulo assadi tum cohabitiles);
          el PRIMERO es donde más se usó: de ahí cuelga su pilote. El tamaño sale de cuántos son.
          PROVISORIO: Sofía actualiza estos datos. -->
-    <div class="skill" data-usos="rewoven titulo tum cohabitiles">Rhino · Grasshopper</div>
-    <div class="skill" data-usos="titulo assadi">AutoCAD · ArchiCAD</div>
-    <div class="skill" data-usos="assadi titulo">Ps · Ai · Id</div>
+    <div class="skill" data-usos="titulo assadi rewoven cohabitiles">ArchiCAD · Revit</div>
+    <div class="skill" data-usos="rewoven tum">AutoCAD · Rhino · Grasshopper</div>
+    <div class="skill" data-usos="assadi titulo">Photoshop · Illustrator · InDesign</div>
+    <div class="skill" data-usos="cohabitiles rewoven">D5 Render</div>
     <div class="skill" data-usos="tum rewoven">QGIS · Python</div>
     <div class="skill" data-usos="cohabitiles titulo tum" data-es="IA · automatización" data-en="AI · automation">IA · automatización</div>
   </div>
@@ -1108,29 +1109,44 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
       s.style.transform = ""; s.style.fontSize = ""; s.style.right = ""; s.style.left = ""; s.style.top = "";
       s._px = pos[usos[0]]; filas[n >= 3 ? "g" : "c"].push(s);
     });
+    var obs = [];   /* líneas de la fila grande: cruzan la fila chica, que no debe taparlas */
     if (esc.matches) ["g", "c"].forEach(function (f) {
-      var yG = yh + .17 * Hh + 48 * k, y = f === "g" ? yG : yG - 48 * k, gap = 40 * k;
-      var fs = filas[f].sort(function (a, b) { return a._px - b._px; }), n = fs.length;
-      var ws = fs.map(function (s) { s.style.transform = "none"; return s.offsetWidth; });
-      /* cada palabra parte bajo su punto; la primera se alinea al eje si su punto le cae encima */
-      var xs = fs.map(function (s, i) { return (i === 0 && eje <= s._px && eje + ws[i] >= s._px + 20) ? eje : s._px - 1; });
-      if (n && xs[n - 1] + ws[n - 1] > W - margen) xs[n - 1] = W - margen - ws[n - 1];      /* no salirse por la derecha */
-      /* de derecha a izquierda: si choca con la siguiente, se corre a la izquierda sin soltar su punto */
-      for (var i = n - 2; i >= 0; i--) xs[i] = Math.max(Math.min(xs[i], xs[i + 1] - gap - ws[i]), fs[i]._px - ws[i] + 14, eje);
-      for (i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + ws[i - 1] + gap);          /* y nunca se pisan */
+      var yG = yh + .17 * Hh + 48 * k, y = f === "g" ? yG : yG - 48 * k, gap = 40 * k, sep = 9;
+      var fs = filas[f].sort(function (a, b) { return a._px - b._px; }), n = fs.length, ws, xs;
+      var junto = function (px) { return obs.some(function (o) { return Math.abs(o - px) < 2; }); };   /* comparte línea con una grande */
+      var cruza = function (x, w) { for (var j = 0; j < obs.length; j++) if (obs[j] > x - sep && obs[j] < x + w + sep) return obs[j]; return null; };
+      var cuelga = function (x, w, px) { return junto(px) ? (x - px >= sep - 1 && x - px <= sep + 4) : (px >= x - 1 && px <= x + w); };
+      fs.forEach(function (s) { s.style.transform = "none"; });
+      /* si no caben todas bajo su punto, la fila entera se achica un poco y se vuelve a probar */
+      for (var it = 0; it < 6; it++) {
+        ws = fs.map(function (s) { return s.offsetWidth; });
+        /* cada palabra parte bajo su punto (o al lado de la línea, si es compartida); la primera se alinea al eje si su punto le cae encima */
+        xs = fs.map(function (s, i) { return junto(s._px) ? s._px + sep : (i === 0 && eje <= s._px && eje + ws[i] >= s._px + 20) ? eje : s._px - 1; });
+        if (n && xs[n - 1] + ws[n - 1] > W - margen) xs[n - 1] = W - margen - ws[n - 1];    /* no salirse por la derecha */
+        /* de derecha a izquierda: si choca con la siguiente o tapa una línea, se corre a la izquierda */
+        for (var i = n - 1; i >= 0; i--) {
+          if (i < n - 1) xs[i] = Math.min(xs[i], xs[i + 1] - gap - ws[i]);
+          if (!junto(fs[i]._px)) xs[i] = Math.max(xs[i], fs[i]._px - ws[i] + 14);
+          for (var o, v = 0; v < 4 && (o = cruza(xs[i], ws[i])) !== null; v++) xs[i] = o - sep - ws[i];
+          xs[i] = Math.max(xs[i], eje);
+        }
+        /* de izquierda a derecha: nunca se pisan ni tapan una línea */
+        for (i = 0; i < n; i++) {
+          if (i > 0) xs[i] = Math.max(xs[i], xs[i - 1] + ws[i - 1] + gap);
+          for (v = 0; v < 4 && (o = cruza(xs[i], ws[i])) !== null; v++) xs[i] = o + sep;
+        }
+        var cabe = fs.every(function (s, i) { return cuelga(xs[i], ws[i], s._px) && cruza(xs[i], ws[i]) === null; }) && (!n || xs[n - 1] + ws[n - 1] <= W - margen + .5);
+        if (cabe || it === 5) break;
+        fs.forEach(function (s) { s.style.fontSize = (parseFloat(getComputedStyle(s).fontSize) * .93).toFixed(2) + "px"; });
+      }
       fs.forEach(function (s, i) {
         var x = xs[i], px = s._px;
         if (x + ws[i] >= W - margen - .5) { s.style.left = "auto"; s.style.right = margen + "px"; } else s.style.left = x + "px";
         s.style.top = y + "px";
-        if (px >= x - 1 && px <= x + ws[i]) pil += "M" + px.toFixed(1) + "," + (yEn(px) + 9).toFixed(1) + " V" + (y - 7).toFixed(1) + " ";
+        if (cuelga(x, ws[i], px)) { if (f === "g") obs.push(px);
+          pil += "M" + px.toFixed(1) + "," + (yEn(px) + 9).toFixed(1) + " V" + (y - 7).toFixed(1) + " "; }
       });
     });
-    /* si la fila chica queda apretada (pantallas angostas), se achica un poco hasta dejar 40 px entre palabras */
-    if (esc.matches) { var ch = [].slice.call(lienzo.querySelectorAll(".skill:not(.fuerte)")).sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });
-      for (var it = 0; it < 4; it++) { var gmin = 1e9;
-        for (var j = 0; j + 1 < ch.length; j++) gmin = Math.min(gmin, ch[j + 1].offsetLeft - ch[j].offsetLeft - ch[j].offsetWidth);
-        if (gmin >= 40 * k) break;
-        ch.forEach(function (c) { c.style.fontSize = (parseFloat(getComputedStyle(c).fontSize) * .93).toFixed(2) + "px"; }); } }
     document.getElementById("pilotes").setAttribute("d", esc.matches ? pil : "");
     lienzo.querySelectorAll(".eje").forEach(function (e) {
       e.style.left = (esc.matches ? finNombre + 64 : parseFloat(e.dataset.x) * W) + "px"; e.style.top = (yh + parseFloat(e.dataset.y) * Hh) + "px"; });
