@@ -15,3 +15,6 @@ desktop.ini
 # el zip con el formato nuevo, ya aplicado: no se publica
 img/newformat/
 update/
+# bocetos de prueba: no se publican
+boceto-*.html
+img/boceto/
