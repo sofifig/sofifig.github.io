@@ -749,16 +749,15 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
   opacity: 0; animation: verse .7s var(--ease) 3.5s forwards;
 }
 .skill.fuerte { color: var(--acento); }
+/* banderas: un programa por renglón; las chicas, apenas espaciadas */
+.skill { line-height: 1.12; } .skill.fuerte { line-height: 1.24; }   /* aire para las tildes de Anton */
+.skill .pr { display: block; } .skill .sep { display: none; }
+.skill:not(.fuerte) { letter-spacing: .04em; }
+.skill.izq { text-align: right; }
 /* v08 */
 .hero { --hueso: #ece4d3; }
 .skill { color: var(--acento); }
 .lienzo .pilote { stroke: var(--acento); stroke-width: 1.4; stroke-dasharray: 3 4; }
-.suelo { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
-.suelo .plano { fill: color-mix(in oklab, color-mix(in oklab, var(--fondo-hero) 80%, #000) calc((1 - var(--p)) * 100%), var(--grafito)); opacity: 0; animation: verse 1.2s ease 2.9s forwards; }
-.suelo .sol { opacity: 0; animation: verse 1.6s ease 3.3s forwards; }
-.suelo .sol-a { stop-color: var(--acento); stop-opacity: .04; } .suelo .sol-b { stop-color: var(--acento); stop-opacity: 0; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: .12; mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .cajetin { background: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, var(--grafito) 70%, var(--fondo-hero)) 72%, #000) calc((1 - var(--p)) * 100%), var(--grafito));
   border-top-color: color-mix(in oklab, color-mix(in srgb, var(--acento) 40%, var(--grafito)) calc((1 - var(--p)) * 100%), var(--hueso)); }
 /* 6 rótulos en hueso suave: el mostaza queda para lo que es dato */
@@ -791,6 +790,8 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
   .lienzo { position: relative; inset: auto; height: auto; margin-top: 2rem; padding-top: calc(62vw + 1.2rem); display: flex; flex-wrap: wrap; gap: .55rem 1.1rem; --k: .62; }
   .lienzo .skill { position: static; transform: none !important; font-size: max(13px, calc(var(--t) * var(--k))); order: 1; }
   .lienzo .skill.fuerte { order: 0; flex-basis: 100%; }
+  .lienzo .skill .pr, .lienzo .skill .sep { display: inline; }
+  .lienzo .skill.izq { text-align: left; }
   .eje { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lienzo .hito i, .bajar b { animation: none; } }
@@ -800,7 +801,6 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
 
 <!-- =================== portada =================== -->
 <header class="hero" id="inicio">
-  <svg class="suelo" id="suelo" aria-hidden="true"><defs><radialGradient id="g-sol"><stop offset="0" class="sol-a"/><stop offset="1" class="sol-b"/></radialGradient></defs><circle class="sol" id="sol" r="0" fill="url(#g-sol)"/><path class="plano" id="plano" d=""/></svg>
   <h1 class="nombre" aria-label="Sofía Figueroa"><span class="pal" aria-hidden="true">Sofia</span><span class="pal" aria-hidden="true">Figueroa</span></h1>
   <div class="cab">
     <p class="kicker label" data-es="Portafolio de arquitectura" data-en="Architecture portfolio">Portafolio de arquitectura</p>
@@ -818,7 +818,7 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
       </g>
     </svg>
     <p class="eje" data-x=".33" data-y="-.075" data-es="Experiencias" data-en="Experience">Experiencias</p>
-    <p class="eje" data-x=".33" data-y=".07" data-es="Habilidades" data-en="Skills">Habilidades</p>
+    <p class="eje" id="eje-hab" data-x=".33" data-y=".07" data-es="Habilidades" data-en="Skills">Habilidades</p>
     <a data-id="rewoven" class="hito" data-x=".461" href="#p-rewoven"><i></i><span data-es="Rewoven City<small>proyecto · Viña del Mar</small><em>Devolver el lecho al río, como un parque que puede inundarse.</em>" data-en="Rewoven City<small>project · Viña del Mar</small><em>Giving the bed back to the river, as a park that is allowed to flood.</em>">Rewoven City<small>proyecto · Viña del Mar</small><em>Devolver el lecho al río, como un parque que puede inundarse.</em></span></a>
     <a data-id="titulo" class="hito" data-x=".509" href="#p-titulo"><i></i><span data-es="Residencia UTFSM<small>proyecto · Cerro Placeres, Valparaíso</small><em>Vivienda colectiva que favorezca la convivencia sin perder la privacidad.</em>" data-en="UTFSM housing<small>project · Cerro Placeres, Valparaíso</small><em>Collective housing that fosters living together without losing privacy.</em>">Residencia UTFSM<small>proyecto · Cerro Placeres, Valparaíso</small><em>Vivienda colectiva que favorezca la convivencia sin perder la privacidad.</em></span></a>
     <a data-id="assadi" class="hito exp" data-x=".630" href="#quien-soy"><i></i><span data-es="Felipe Assadi Arquitectos<small>práctica · Santiago · 2023—24</small>" data-en="Felipe Assadi Arquitectos<small>internship · Santiago · 2023—24</small>">Felipe Assadi Arquitectos<small>práctica · Santiago · 2023—24</small></span></a>
@@ -1032,7 +1032,6 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     var W = lienzo.clientWidth, Hh = esc.matches ? lienzo.clientHeight : Math.round(W * .62);
     svg.setAttribute("viewBox", "0 0 " + W + " " + Hh); svg.setAttribute("width", W); svg.setAttribute("height", Hh); svg.setAttribute("preserveAspectRatio", "none");
     var yh = Hh * .644, x0 = 0, finNombre = 0, union = "", s0 = 422, margen = 40;
-    var suelo = document.getElementById("suelo"); suelo.setAttribute("viewBox", "0 0 " + W + " " + Hh); suelo.setAttribute("width", W); suelo.setAttribute("height", Hh); suelo.setAttribute("preserveAspectRatio", "none");
     if (esc.matches) {
       pals[0].style.fontSize = pals[1].style.fontSize = "100px"; pals[0].style.letterSpacing = pals[1].style.letterSpacing = "";
       var s = medir(pals[0], TXT[0], 3), f = medir(pals[1], TXT[1], iF, modoF);
@@ -1079,8 +1078,6 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     d = d.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (_, x, y) { return X(M(+x)).toFixed(1) + "," + Y(+y).toFixed(1); });
     trazo.setAttribute("d", d);
     document.getElementById("union").setAttribute("d", union);
-    /* el plano bajo la línea (mar y cerros en un cherry más hondo) y una luz detrás del pico */
-    document.getElementById("plano").setAttribute("d", esc.matches ? "M0," + yh.toFixed(1) + " L" + d.slice(1) + " L" + (W * 1.08) + "," + Hh + " L0," + Hh + " Z" : "");
     var ola = function (x1, x2, dy) { var m = (x2 - x1) / 4; return "M" + X(x1) + "," + Yo(644 + dy) + " C" + X(x1 + m) + "," + Yo(641 + dy) + " " + X(x1 + 2 * m) + "," + Yo(647 + dy) + " " + X(x1 + 3 * m) + "," + Yo(644 + dy) + " S" + X(x2) + "," + Yo(645 + dy) + " " + X(x2) + "," + Yo(644 + dy); };
     var mar = Math.max(nfin + 25 + (x0 - finNombre) / W * 1000, 300);
     /* las olas sólo si queda mar entre el nombre y la costa */
@@ -1088,8 +1085,6 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     document.getElementById("mar-b").setAttribute("d", !esc.matches && M(440) - (mar + 35) > 30 ? ola(mar + 35, M(440), 56) : "");
     var L = trazo.getTotalLength(); muestras = [];
     for (var i = 0; i <= 400; i++) { var p = trazo.getPointAtLength(L * i / 400); muestras.push({ x: p.x, y: p.y, f: i / 400 }); }
-    var cima = muestras.reduce(function (a, b) { return b.y < a.y ? b : a; });
-    var sol = document.getElementById("sol"); sol.setAttribute("cx", cima.x); sol.setAttribute("cy", cima.y); sol.setAttribute("r", esc.matches ? W * .4 : 0);
     var fracEn = function (x) { for (var i = 0; i < muestras.length; i++) if (muestras[i].x >= x) return muestras[i].f; return 1; };
     var hx = [];
     lienzo.querySelectorAll(".hito").forEach(function (a) {
@@ -1098,58 +1093,66 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     });
     var pil = "", eje = finNombre + 64, k = Math.min(1, W / 1440);
     if (esc.matches) lienzo.style.setProperty("--k", k.toFixed(3)); else lienzo.style.removeProperty("--k");
-    /* habilidades según sus datos: el tamaño dice en cuántos puntos se usó, el pilote cae desde donde más se usó.
-       Las de 3 o más usos van en la fila de abajo; el resto, en la de arriba */
-    var TAM = [0, 1, 1.1, 1.75, 2, 2.2], pos = {};
+    /* habilidades según sus datos: el pilote cae desde donde más se usó; si se usó en 3 o más puntos va grande, si no, chica.
+       Cada una es una bandera pegada a su pilote: a la derecha o, si no cabe, a la izquierda. Nunca se corre. */
+    var pos = {}, yHab = null;
     lienzo.querySelectorAll(".hito").forEach(function (a, i) { pos[a.dataset.id] = hx[i]; });
     var filas = { g: [], c: [] };
     lienzo.querySelectorAll(".skill").forEach(function (s) {
-      var usos = (s.dataset.usos || "").trim().split(/\s+/).filter(function (u) { return u in pos; }), n = Math.max(1, Math.min(5, usos.length));
-      s.style.setProperty("--t", TAM[n] + "rem"); s.classList.toggle("fuerte", n >= 3);
-      s.style.transform = ""; s.style.fontSize = ""; s.style.right = ""; s.style.left = ""; s.style.top = "";
-      s._px = pos[usos[0]]; filas[n >= 3 ? "g" : "c"].push(s);
+      if (!s.querySelector(".pr")) s.innerHTML = s.textContent.trim().split(/\s*·\s*/).map(function (p) { return '<span class="pr">' + p + "</span>"; }).join('<span class="sep"> · </span>');
+      var usos = (s.dataset.usos || "").trim().split(/\s+/).filter(function (u) { return u in pos; }), gr = usos.length >= 3;
+      s.style.setProperty("--t", (gr ? 2 : .95) + "rem"); s.classList.toggle("fuerte", gr); s.classList.remove("izq");
+      s.style.transform = ""; s.style.fontSize = ""; s.style.left = ""; s.style.right = ""; s.style.top = "";
+      s._px = pos[usos[0]]; s.style.visibility = esc.matches && s._px == null ? "hidden" : "";
+      if (s._px != null) filas[gr ? "g" : "c"].push(s);
     });
-    var obs = [];   /* líneas de la fila grande: cruzan la fila chica, que no debe taparlas */
-    if (esc.matches) ["g", "c"].forEach(function (f) {
-      var yG = yh + .17 * Hh + 48 * k, y = f === "g" ? yG : yG - 48 * k, gap = 40 * k, sep = 9;
-      var fs = filas[f].sort(function (a, b) { return a._px - b._px; }), n = fs.length, ws, xs;
-      var junto = function (px) { return obs.some(function (o) { return Math.abs(o - px) < 2; }); };   /* comparte línea con una grande */
-      var cruza = function (x, w) { for (var j = 0; j < obs.length; j++) if (obs[j] > x - sep && obs[j] < x + w + sep) return obs[j]; return null; };
-      var cuelga = function (x, w, px) { return junto(px) ? (x - px >= sep - 1 && x - px <= sep + 4) : (px >= x - 1 && px <= x + w); };
-      fs.forEach(function (s) { s.style.transform = "none"; });
-      /* si no caben todas bajo su punto, la fila entera se achica un poco y se vuelve a probar */
+    /* prueba todas las combinaciones derecha/izquierda y se queda con la que tiene más banderas a la derecha
+       sin tapar una línea ni pisar otra palabra; si ninguna cabe, achica la fila y vuelve a probar */
+    var colocar = function (fila, obst, forzado) {
+      var n = fila.length, mejor = null;
+      fila.forEach(function (s) { s.style.transform = "none"; });
       for (var it = 0; it < 6; it++) {
-        ws = fs.map(function (s) { return s.offsetWidth; });
-        /* cada palabra parte bajo su punto (o al lado de la línea, si es compartida); la primera se alinea al eje si su punto le cae encima */
-        xs = fs.map(function (s, i) { return junto(s._px) ? s._px + sep : (i === 0 && eje <= s._px && eje + ws[i] >= s._px + 20) ? eje : s._px - 1; });
-        if (n && xs[n - 1] + ws[n - 1] > W - margen) xs[n - 1] = W - margen - ws[n - 1];    /* no salirse por la derecha */
-        /* de derecha a izquierda: si choca con la siguiente o tapa una línea, se corre a la izquierda */
-        for (var i = n - 1; i >= 0; i--) {
-          if (i < n - 1) xs[i] = Math.min(xs[i], xs[i + 1] - gap - ws[i]);
-          if (!junto(fs[i]._px)) xs[i] = Math.max(xs[i], fs[i]._px - ws[i] + 14);
-          for (var o, v = 0; v < 4 && (o = cruza(xs[i], ws[i])) !== null; v++) xs[i] = o - sep - ws[i];
-          xs[i] = Math.max(xs[i], eje);
+        var ws = fila.map(function (s) { return s.offsetWidth; }), em = fila.map(function (s) { return parseFloat(getComputedStyle(s).fontSize); });
+        for (var m = 0; m < (1 << n); m++) {
+          var xs = [], malo = 0, der = 0;
+          for (var i = 0; i < n && malo < 99; i++) {
+            var px = fila[i]._px, iz = (m >> i) & 1;
+            if (forzado[i] != null && forzado[i] !== iz) { malo = 99; break; }
+            xs[i] = iz ? px - .35 * em[i] - ws[i] : px + .35 * em[i]; der += 1 - iz;
+            if (xs[i] < eje - .5 || xs[i] + ws[i] > W - margen + .5) malo++;
+            for (var j = 0; j < obst.length; j++) if (Math.abs(obst[j] - px) > 1 && obst[j] > xs[i] - .5 * em[i] && obst[j] < xs[i] + ws[i] + .5 * em[i]) malo++;
+          }
+          if (malo >= 99) continue;
+          var ord = xs.map(function (x, i) { return i; }).sort(function (a, b) { return xs[a] - xs[b]; });
+          for (j = 1; j < n; j++) if (xs[ord[j]] < xs[ord[j - 1]] + ws[ord[j - 1]] + 1.4 * em[ord[j]]) malo++;
+          if (!mejor || malo < mejor.malo || (malo === mejor.malo && der > mejor.der)) mejor = { malo: malo, der: der, m: m, xs: xs };
         }
-        /* de izquierda a derecha: nunca se pisan ni tapan una línea */
-        for (i = 0; i < n; i++) {
-          if (i > 0) xs[i] = Math.max(xs[i], xs[i - 1] + ws[i - 1] + gap);
-          for (v = 0; v < 4 && (o = cruza(xs[i], ws[i])) !== null; v++) xs[i] = o + sep;
-        }
-        var cabe = fs.every(function (s, i) { return cuelga(xs[i], ws[i], s._px) && cruza(xs[i], ws[i]) === null; }) && (!n || xs[n - 1] + ws[n - 1] <= W - margen + .5);
-        if (cabe || it === 5) break;
-        fs.forEach(function (s) { s.style.fontSize = (parseFloat(getComputedStyle(s).fontSize) * .93).toFixed(2) + "px"; });
+        if (!mejor || mejor.malo === 0 || it === 5) break;
+        mejor = null;
+        fila.forEach(function (s) { s.style.fontSize = (parseFloat(getComputedStyle(s).fontSize) * .93).toFixed(2) + "px"; });
       }
-      fs.forEach(function (s, i) {
-        var x = xs[i], px = s._px;
-        if (x + ws[i] >= W - margen - .5) { s.style.left = "auto"; s.style.right = margen + "px"; } else s.style.left = x + "px";
-        s.style.top = y + "px";
-        if (cuelga(x, ws[i], px)) { if (f === "g") obs.push(px);
-          pil += "M" + px.toFixed(1) + "," + (yEn(px) + 9).toFixed(1) + " V" + (y - 7).toFixed(1) + " "; }
-      });
-    });
+      fila.forEach(function (s, i) { s.style.left = mejor.xs[i].toFixed(1) + "px"; s.classList.toggle("izq", !!((mejor.m >> i) & 1)); });
+      return mejor;
+    };
+    if (esc.matches) {
+      filas.g.sort(function (a, b) { return a._px - b._px; }); filas.c.sort(function (a, b) { return a._px - b._px; });
+      var pg = colocar(filas.g, [], {}), lineasG = filas.g.map(function (s) { return s._px; }), forz = {};
+      filas.c.forEach(function (s, i) { var j = lineasG.findIndex(function (o) { return Math.abs(o - s._px) < 2; }); if (j >= 0) forz[i] = (pg.m >> j) & 1; });
+      colocar(filas.c, lineasG, forz);
+      /* dos líneas de cuelgue: la grande apoyada en el pie del nombre; la chica encima, a un renglón grande */
+      var lr = lienzo.getBoundingClientRect().top;
+      var pie = Math.max(pals[0].getBoundingClientRect().bottom, pals[1].getBoundingClientRect().bottom) - lr;
+      var alto = function (fila) { return fila.reduce(function (a, s) { return Math.max(a, s.offsetHeight); }, 0); };
+      var renG = filas.g.length ? parseFloat(getComputedStyle(filas.g[0]).fontSize) : 0, emC = filas.c.length ? parseFloat(getComputedStyle(filas.c[0]).fontSize) : 15;
+      var yG = pie - alto(filas.g), yC = yG - alto(filas.c) - (filas.g.length ? renG : 0);
+      filas.g.forEach(function (s) { s.style.top = yG.toFixed(1) + "px"; pil += "M" + s._px.toFixed(1) + "," + (yEn(s._px) + 9).toFixed(1) + " V" + (yG - 5).toFixed(1) + " "; });
+      filas.c.forEach(function (s) { s.style.top = yC.toFixed(1) + "px";
+        if (!lineasG.some(function (o) { return Math.abs(o - s._px) < 2; })) pil += "M" + s._px.toFixed(1) + "," + (yEn(s._px) + 9).toFixed(1) + " V" + (yC - 5).toFixed(1) + " "; });
+      var hab = document.getElementById("eje-hab"); yHab = yC - hab.offsetHeight - .8 * emC;
+    }
     document.getElementById("pilotes").setAttribute("d", esc.matches ? pil : "");
     lienzo.querySelectorAll(".eje").forEach(function (e) {
-      e.style.left = (esc.matches ? finNombre + 64 : parseFloat(e.dataset.x) * W) + "px"; e.style.top = (yh + parseFloat(e.dataset.y) * Hh) + "px"; });
+      e.style.left = (esc.matches ? finNombre + 64 : parseFloat(e.dataset.x) * W) + "px"; e.style.top = (e.id === "eje-hab" && yHab != null ? yHab : yh + parseFloat(e.dataset.y) * Hh) + "px"; });
   }
   armar();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(armar);
