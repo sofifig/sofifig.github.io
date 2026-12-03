@@ -756,7 +756,7 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
 .suelo { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
 .suelo .plano { fill: color-mix(in oklab, color-mix(in oklab, var(--fondo-hero) 80%, #000) calc((1 - var(--p)) * 100%), var(--grafito)); opacity: 0; animation: verse 1.2s ease 2.9s forwards; }
 .suelo .sol { opacity: 0; animation: verse 1.6s ease 3.3s forwards; }
-.suelo .sol-a { stop-color: var(--acento); stop-opacity: .07; } .suelo .sol-b { stop-color: var(--acento); stop-opacity: 0; }
+.suelo .sol-a { stop-color: var(--acento); stop-opacity: .04; } .suelo .sol-b { stop-color: var(--acento); stop-opacity: 0; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: .12; mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .cajetin { background: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, var(--grafito) 70%, var(--fondo-hero)) 72%, #000) calc((1 - var(--p)) * 100%), var(--grafito));
@@ -819,16 +819,19 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     </svg>
     <p class="eje" data-x=".33" data-y="-.075" data-es="Experiencias" data-en="Experience">Experiencias</p>
     <p class="eje" data-x=".33" data-y=".07" data-es="Habilidades" data-en="Skills">Habilidades</p>
-    <a class="hito" data-x=".461" href="#p-rewoven"><i></i><span data-es="Rewoven City<small>Viña del Mar</small><em>Devolver el lecho al río, como un parque que puede inundarse.</em>" data-en="Rewoven City<small>Viña del Mar</small><em>Giving the bed back to the river, as a park that is allowed to flood.</em>">Rewoven City<small>Viña del Mar</small><em>Devolver el lecho al río, como un parque que puede inundarse.</em></span></a>
-    <a class="hito" data-x=".509" href="#p-titulo"><i></i><span data-es="Residencia UTFSM<small>Cerro Placeres, Valparaíso</small><em>Vivienda colectiva que favorezca la convivencia sin perder la privacidad.</em>" data-en="UTFSM housing<small>Cerro Placeres, Valparaíso</small><em>Collective housing that fosters living together without losing privacy.</em>">Residencia UTFSM<small>Cerro Placeres, Valparaíso</small><em>Vivienda colectiva que favorezca la convivencia sin perder la privacidad.</em></span></a>
-    <a class="hito exp" data-x=".630" href="#quien-soy"><i></i><span data-es="Felipe Assadi Arquitectos<small>práctica · 2023—24</small>" data-en="Felipe Assadi Arquitectos<small>internship · 2023—24</small>">Felipe Assadi Arquitectos<small>práctica · 2023—24</small></span></a>
-    <a class="hito exp" data-x=".709" href="#quien-soy"><i></i><span data-es="TU München<small>intercambio · taller con Francis Kéré</small>" data-en="TU München<small>exchange · studio with Francis Kéré</small>">TU München<small>intercambio · taller con Francis Kéré</small></span></a>
-    <a class="hito" data-x=".905" href="#p-cohabitiles"><i></i><span data-es="CohabiTiles<small>Ingolstadt, Alemania</small><em>Renovar fachadas y, a la vez, dar hábitat a las aves.</em>" data-en="CohabiTiles<small>Ingolstadt, Germany</small><em>Renovating façades while giving birds a habitat.</em>">CohabiTiles<small>Ingolstadt, Alemania</small><em>Renovar fachadas y, a la vez, dar hábitat a las aves.</em></span></a>
-    <div class="skill fuerte" data-x=".45" data-y=".17"  data-h="0" data-a="eje" style="--t:2rem">Rhino · Grasshopper</div>
-    <div class="skill"        data-x=".56" data-y=".125" data-h="1" data-a="l" style="--t:1.1rem">AutoCAD · ArchiCAD</div>
-    <div class="skill"        data-x=".655" data-y=".095" data-h="2" data-a="l" style="--t:1.1rem">Ps · Ai · Id</div>
-    <div class="skill"        data-x=".755" data-y=".125" data-h="3" data-a="l" style="--t:1.1rem">QGIS · Python</div>
-    <div class="skill fuerte" data-x=".88"  data-y=".17"  data-h="4" data-a="der" style="--t:2rem" data-es="IA · automatización" data-en="AI · automation">IA · automatización</div>
+    <a data-id="rewoven" class="hito" data-x=".461" href="#p-rewoven"><i></i><span data-es="Rewoven City<small>proyecto · Viña del Mar</small><em>Devolver el lecho al río, como un parque que puede inundarse.</em>" data-en="Rewoven City<small>project · Viña del Mar</small><em>Giving the bed back to the river, as a park that is allowed to flood.</em>">Rewoven City<small>proyecto · Viña del Mar</small><em>Devolver el lecho al río, como un parque que puede inundarse.</em></span></a>
+    <a data-id="titulo" class="hito" data-x=".509" href="#p-titulo"><i></i><span data-es="Residencia UTFSM<small>proyecto · Cerro Placeres, Valparaíso</small><em>Vivienda colectiva que favorezca la convivencia sin perder la privacidad.</em>" data-en="UTFSM housing<small>project · Cerro Placeres, Valparaíso</small><em>Collective housing that fosters living together without losing privacy.</em>">Residencia UTFSM<small>proyecto · Cerro Placeres, Valparaíso</small><em>Vivienda colectiva que favorezca la convivencia sin perder la privacidad.</em></span></a>
+    <a data-id="assadi" class="hito exp" data-x=".630" href="#quien-soy"><i></i><span data-es="Felipe Assadi Arquitectos<small>práctica · Santiago · 2023—24</small>" data-en="Felipe Assadi Arquitectos<small>internship · Santiago · 2023—24</small>">Felipe Assadi Arquitectos<small>práctica · Santiago · 2023—24</small></span></a>
+    <a data-id="tum" class="hito exp" data-x=".709" href="#quien-soy"><i></i><span data-es="TU München<small>intercambio · München</small><em>Taller con Francis Kéré.</em>" data-en="TU München<small>exchange · Munich</small><em>Studio with Francis Kéré.</em>">TU München<small>intercambio · München</small><em>Taller con Francis Kéré.</em></span></a>
+    <a data-id="cohabitiles" class="hito" data-x=".905" href="#p-cohabitiles"><i></i><span data-es="CohabiTiles<small>proyecto · Ingolstadt, Alemania</small><em>Renovar fachadas y, a la vez, dar hábitat a las aves.</em>" data-en="CohabiTiles<small>project · Ingolstadt, Germany</small><em>Renovating façades while giving birds a habitat.</em>">CohabiTiles<small>proyecto · Ingolstadt, Alemania</small><em>Renovar fachadas y, a la vez, dar hábitat a las aves.</em></span></a>
+    <!-- habilidades. data-usos = puntos donde se usó cada una (rewoven titulo assadi tum cohabitiles);
+         el PRIMERO es donde más se usó: de ahí cuelga su pilote. El tamaño sale de cuántos son.
+         PROVISORIO: Sofía actualiza estos datos. -->
+    <div class="skill" data-usos="rewoven titulo tum cohabitiles">Rhino · Grasshopper</div>
+    <div class="skill" data-usos="titulo assadi">AutoCAD · ArchiCAD</div>
+    <div class="skill" data-usos="assadi titulo">Ps · Ai · Id</div>
+    <div class="skill" data-usos="tum rewoven">QGIS · Python</div>
+    <div class="skill" data-usos="cohabitiles titulo tum" data-es="IA · automatización" data-en="AI · automation">IA · automatización</div>
   </div>
 </header>
 
@@ -1094,19 +1097,33 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     });
     var pil = "", eje = finNombre + 64, k = Math.min(1, W / 1440);
     if (esc.matches) lienzo.style.setProperty("--k", k.toFixed(3)); else lienzo.style.removeProperty("--k");
-    /* habilidades en dos filas exactas; cada pilote nace del centro de un punto y cae al comienzo de la palabra */
-    if (esc.matches) lienzo.querySelectorAll(".skill").forEach(function (s) {
-      var yG = yh + .17 * Hh + 48 * k, y = s.classList.contains("fuerte") ? yG : yG - 48 * k, a = s.dataset.a, px = hx[+s.dataset.h];
-      s.style.transform = "none"; s.style.fontSize = ""; var ws = s.offsetWidth;
-      var x = a === "eje" ? eje : a === "der" ? W - margen - ws : px - 1;
-      if (a === "der") { s.style.left = "auto"; s.style.right = margen + "px"; } else { s.style.left = x + "px"; s.style.right = ""; } s.style.top = y + "px";
-      if (px >= x - 1 && px <= x + ws) pil += "M" + px.toFixed(1) + "," + (yEn(px) + 9).toFixed(1) + " V" + (y - 7).toFixed(1) + " ";
+    /* habilidades según sus datos: el tamaño dice en cuántos puntos se usó, el pilote cae desde donde más se usó.
+       Las de 3 o más usos van en la fila de abajo; el resto, en la de arriba */
+    var TAM = [0, 1, 1.1, 1.75, 2, 2.2], pos = {};
+    lienzo.querySelectorAll(".hito").forEach(function (a, i) { pos[a.dataset.id] = hx[i]; });
+    var filas = { g: [], c: [] };
+    lienzo.querySelectorAll(".skill").forEach(function (s) {
+      var usos = (s.dataset.usos || "").trim().split(/\s+/).filter(function (u) { return u in pos; }), n = Math.max(1, Math.min(5, usos.length));
+      s.style.setProperty("--t", TAM[n] + "rem"); s.classList.toggle("fuerte", n >= 3);
+      s.style.transform = ""; s.style.fontSize = ""; s.style.right = ""; s.style.left = ""; s.style.top = "";
+      s._px = pos[usos[0]]; filas[n >= 3 ? "g" : "c"].push(s);
     });
-    else lienzo.querySelectorAll(".skill").forEach(function (s) { s.style.transform = ""; s.style.fontSize = ""; s.style.right = "";
-      var x = M(parseFloat(s.dataset.x) * 1000) * W / 1000, y = yh + parseFloat(s.dataset.y) * Hh;
-      if (!esc.matches) y = yEn(x) + parseFloat(s.dataset.y) * Hh * 1.2 + 10;
-      s.style.left = x + "px"; s.style.top = y + "px";
-      pil += "M" + x.toFixed(1) + "," + (yEn(x) + 9).toFixed(1) + " V" + (y - 8).toFixed(1) + " ";
+    if (esc.matches) ["g", "c"].forEach(function (f) {
+      var yG = yh + .17 * Hh + 48 * k, y = f === "g" ? yG : yG - 48 * k, gap = 40 * k;
+      var fs = filas[f].sort(function (a, b) { return a._px - b._px; }), n = fs.length;
+      var ws = fs.map(function (s) { s.style.transform = "none"; return s.offsetWidth; });
+      /* cada palabra parte bajo su punto; la primera se alinea al eje si su punto le cae encima */
+      var xs = fs.map(function (s, i) { return (i === 0 && eje <= s._px && eje + ws[i] >= s._px + 20) ? eje : s._px - 1; });
+      if (n && xs[n - 1] + ws[n - 1] > W - margen) xs[n - 1] = W - margen - ws[n - 1];      /* no salirse por la derecha */
+      /* de derecha a izquierda: si choca con la siguiente, se corre a la izquierda sin soltar su punto */
+      for (var i = n - 2; i >= 0; i--) xs[i] = Math.max(Math.min(xs[i], xs[i + 1] - gap - ws[i]), fs[i]._px - ws[i] + 14, eje);
+      for (i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + ws[i - 1] + gap);          /* y nunca se pisan */
+      fs.forEach(function (s, i) {
+        var x = xs[i], px = s._px;
+        if (x + ws[i] >= W - margen - .5) { s.style.left = "auto"; s.style.right = margen + "px"; } else s.style.left = x + "px";
+        s.style.top = y + "px";
+        if (px >= x - 1 && px <= x + ws[i]) pil += "M" + px.toFixed(1) + "," + (yEn(px) + 9).toFixed(1) + " V" + (y - 7).toFixed(1) + " ";
+      });
     });
     /* si la fila chica queda apretada (pantallas angostas), se achica un poco hasta dejar 40 px entre palabras */
     if (esc.matches) { var ch = [].slice.call(lienzo.querySelectorAll(".skill:not(.fuerte)")).sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });
