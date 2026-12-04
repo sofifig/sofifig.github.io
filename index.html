@@ -1095,7 +1095,7 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     if (esc.matches) lienzo.style.setProperty("--k", k.toFixed(3)); else lienzo.style.removeProperty("--k");
     /* habilidades según sus datos: el pilote cae desde donde más se usó; si se usó en 3 o más puntos va grande, si no, chica.
        Cada una es una bandera pegada a su pilote: a la derecha o, si no cabe, a la izquierda. Nunca se corre. */
-    var pos = {}, yHab = null;
+    var pos = {};
     lienzo.querySelectorAll(".hito").forEach(function (a, i) { pos[a.dataset.id] = hx[i]; });
     var filas = { g: [], c: [] };
     lienzo.querySelectorAll(".skill").forEach(function (s) {
@@ -1143,16 +1143,17 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
       var lr = lienzo.getBoundingClientRect().top;
       var pie = Math.max(pals[0].getBoundingClientRect().bottom, pals[1].getBoundingClientRect().bottom) - lr;
       var alto = function (fila) { return fila.reduce(function (a, s) { return Math.max(a, s.offsetHeight); }, 0); };
-      var renG = filas.g.length ? parseFloat(getComputedStyle(filas.g[0]).fontSize) : 0, emC = filas.c.length ? parseFloat(getComputedStyle(filas.c[0]).fontSize) : 15;
+      var renG = filas.g.length ? parseFloat(getComputedStyle(filas.g[0]).fontSize) : 0;
       var yG = pie - alto(filas.g), yC = yG - alto(filas.c) - (filas.g.length ? renG : 0);
       filas.g.forEach(function (s) { s.style.top = yG.toFixed(1) + "px"; pil += "M" + s._px.toFixed(1) + "," + (yEn(s._px) + 9).toFixed(1) + " V" + (yG - 5).toFixed(1) + " "; });
       filas.c.forEach(function (s) { s.style.top = yC.toFixed(1) + "px";
         if (!lineasG.some(function (o) { return Math.abs(o - s._px) < 2; })) pil += "M" + s._px.toFixed(1) + "," + (yEn(s._px) + 9).toFixed(1) + " V" + (yC - 5).toFixed(1) + " "; });
-      var hab = document.getElementById("eje-hab"); yHab = yC - hab.offsetHeight - .8 * emC;
     }
     document.getElementById("pilotes").setAttribute("d", esc.matches ? pil : "");
     lienzo.querySelectorAll(".eje").forEach(function (e) {
-      e.style.left = (esc.matches ? finNombre + 64 : parseFloat(e.dataset.x) * W) + "px"; e.style.top = (e.id === "eje-hab" && yHab != null ? yHab : yh + parseFloat(e.dataset.y) * Hh) + "px"; });
+      e.style.left = (esc.matches ? finNombre + 64 : parseFloat(e.dataset.x) * W) + "px"; /* en escritorio, "Habilidades" queda bajo la línea a la misma distancia que "Experiencias" sobre ella */
+      var exp = parseFloat(lienzo.querySelector(".eje").dataset.y) * Hh;
+      e.style.top = (esc.matches && e.id === "eje-hab" ? yh - exp - e.offsetHeight : yh + parseFloat(e.dataset.y) * Hh) + "px"; });
   }
   armar();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(armar);
