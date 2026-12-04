@@ -9,7 +9,7 @@
 <meta name="description" content="Portafolio de arquitectura de Sofía Figueroa. Valparaíso — München.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
 /* Lámina oscura: índice a ancho completo, recorrido horizontal en escritorio y vertical en móvil,
@@ -762,10 +762,10 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
   border-top-color: color-mix(in oklab, color-mix(in srgb, var(--acento) 40%, var(--grafito)) calc((1 - var(--p)) * 100%), var(--hueso)); }
 /* 6 rótulos en hueso suave: el mostaza queda para lo que es dato */
 .hero .eje, .hero .cab .kicker { color: color-mix(in oklab, var(--hueso) 62%, var(--fondo-hero)); }
-/* rótulos en otra voz: serif recta, sin itálica */
-.hero .cab .kicker { margin: 0; line-height: 1; font-family: "Instrument Serif", Georgia, serif; font-style: normal; font-weight: 400;
-  font-size: 21px; text-transform: none; letter-spacing: -.01em; color: var(--hueso); }
-.hero .eje { font-family: "Instrument Serif", Georgia, serif; font-style: normal; font-weight: 400; font-size: 20px; line-height: 1;
+/* rótulos en la misma letra del resto del sitio */
+.hero .cab .kicker { margin: 0; line-height: 1; font-family: var(--sans); font-style: normal; font-weight: 500;
+  font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--hueso); }
+.hero .eje { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 15px; line-height: 1;
   text-transform: none; letter-spacing: 0; color: color-mix(in oklab, var(--hueso) 70%, var(--fondo-hero)); }
 .bajar {
   position: absolute; z-index: 3; bottom: 1.6rem; left: 50%; translate: -50% 0;
