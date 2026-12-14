@@ -1312,8 +1312,9 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     var p = PROYECTOS.filter(function (x) { return x.id === id; })[0];
     if (!p) return false;
     abierto = p;
-    pintarProyecto(p); componer();
+    pintarProyecto(p);
     proyEl.classList.add("abierto");
+    componer();   /* después de mostrarlo: oculto mide 0 y las láminas salen de otro tamaño */
     document.body.classList.add("lock");
     inerte(fondo, true);
     tira.scrollLeft = 0; proyEl.scrollTop = 0;
@@ -1395,8 +1396,9 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
       if (!escr) txt(document.getElementById("caj-lam"), dos(actual + 1) + " / " + dos(figs.length));
     }
     if (escr && figs[actual]) {
-      var pz = [].slice.call(tira.querySelectorAll(".grupo, .solo"));
-      txt(document.getElementById("caj-lam"), dos(fin ? pz.length : pz.indexOf(figs[actual].parentNode) + 1) + " / " + dos(pz.length));
+      /* el número de la primera lámina de la pieza: coincide con los pies y no cambia solo cuando un conjunto pasa */
+      var nl = prog < 0.002 ? 1 : fin ? figs.length : figs.indexOf(figs[actual].parentNode.querySelector(".fig")) + 1;
+      txt(document.getElementById("caj-lam"), dos(nl) + " / " + dos(figs.length));
     }
   }
   var pend = false;
@@ -1553,6 +1555,7 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
   function verLado() { lado.classList.toggle("sigue", lado.scrollHeight - lado.clientHeight - lado.scrollTop > 12); }
   lado.addEventListener("scroll", verLado, { passive: true });
   lado.addEventListener("click", function (e) { if (e.target.closest("[data-baja]")) lado.scrollTo({ top: lado.scrollHeight, behavior: suave() }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (abierto) { componer(); verLado(); pintarTicks(); seguir(); } });
   var tc; addEventListener("resize", function () { clearTimeout(tc); tc = setTimeout(function () { componer(); verLado(); pintarTicks(); seguir(); }, 120); });
   esEscritorio.addEventListener("change", componer);
   /* los conjuntos se hojean solos: cada uno cada 2,5 s, la mitad a destiempo de la otra; con el mouse encima se detiene */
@@ -1563,7 +1566,8 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     tira.querySelectorAll(".grupo").forEach(function (g, gi) {
       if (gi % 2 !== tic % 2 || g.matches(":hover")) return;
       var f = [].slice.call(g.children), k = f.findIndex(function (x) { return x.classList.contains("on"); });
-      f[k].classList.remove("on"); k = (k + 1) % f.length; f[k].classList.add("on");
+      if (k >= 0) f[k].classList.remove("on");
+      k = (k + 1) % f.length; f[k].classList.add("on");
       g.dataset.mas = (k + 1) + " / " + f.length;
     });
     alMover();
@@ -1801,7 +1805,7 @@ body { background: color-mix(in oklab, var(--fondo-hero) calc((1 - var(--p)) * 1
     document.title = l === "es" ? "Portafolio Sofía Figueroa" : "Sofía Figueroa Portfolio";
     if (abierto) {
       var x = tira.scrollLeft, y = proyEl.scrollTop;
-      pintarProyecto(abierto);
+      pintarProyecto(abierto); componer(); verLado();
       tira.scrollLeft = x; proyEl.scrollTop = y;
       pintarTicks();
       if (visor.classList.contains("abierto")) abrirVisor(vi);
